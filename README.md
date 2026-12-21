@@ -7,6 +7,8 @@
 [![ONNX Runtime](https://img.shields.io/badge/runtime-ONNX_CPU-green.svg)](https://onnxruntime.ai/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Solstrel-Labs/solstrel-content-guard/blob/main/notebooks/benchmark_my_data.ipynb)
 
+**1-Click Colab Notebooks:** [Benchmark on My Data (CPU)](https://colab.research.google.com/github/Solstrel-Labs/solstrel-content-guard/blob/main/notebooks/benchmark_my_data.ipynb) · [Fine-Tune on My Policy & Export ONNX](https://colab.research.google.com/github/Solstrel-Labs/solstrel-content-guard/blob/main/notebooks/finetune_my_policy.ipynb)
+
 Run OpenAI Moderation-style multi-label content safety **100% locally on CPU** — zero API calls, zero GPU required, Apache-2.0 weights, and 6-file Enterprise Compliance Bundles included with every model.
 
 ---
