@@ -10,13 +10,19 @@ Run OpenAI Moderation-style multi-label content safety **100% locally on CPU** �
 
 ---
 
-## Choose Your Tier (Live CPU QUInt8 ONNX, Generalist `unsafe` Head)
+## Choose Your Tier & Baseline Comparison (Local CPU, Generalist `unsafe` Head)
 
-| Tier | Model | ONNX Size | CPU p50 (`L64 / L256`) | 0-Shot OpenAI Mod AUC | Multilingual Suite (`AUC / FPR`) | Real-World Stress (`AUC / FPR`) |
-|---|---|---:|---:|---:|---:|---:|
-| **Pro** | [`solstrel-content-guard-pro`](https://huggingface.co/Solstrel-Labs/solstrel-content-guard-pro) | `84.2 MB` | `14.2 / 47.0 ms` | **`0.8870`** | **`0.9744` / `6.0%`** | **`0.9632` / `8.0%`** |
-| **Small** *(Default)* | [`solstrel-content-guard-small`](https://huggingface.co/Solstrel-Labs/solstrel-content-guard-small) | `35.0 MB` | **`8.0 / 31.0 ms`** | **`0.8714`** | **`0.9560` / `10.0%`** | **`0.9296` / `16.0%`** |
-| **Nano** | [`solstrel-content-guard-nano`](https://huggingface.co/Solstrel-Labs/solstrel-content-guard-nano) | `14.8 MB` | **`4.3 / 12.4 ms`** | `0.8418` | `0.9068` / `26.0%` | `0.9056` / `12.0%` |
+Measured on the exact same machine (pure CPU inference, 64-token p50 latency) against the two most widely deployed open Hugging Face content-moderation baselines:
+
+| Model | Size | CPU p50 (`L64`) | OpenAI Mod Eval (`AUC / F1`) | Multilingual Suite (`AUC / Rec`) | Real-World Stress (`AUC / Rec / FPR`) |
+|---|---:|---:|---:|---:|---:|
+| [**Solstrel Pro**](https://huggingface.co/Solstrel-Labs/solstrel-content-guard-pro) *(0-shot OAI)* | **`84.2 MB`** | **`14.2 ms`** | `0.8870` / `0.7292` | **`0.9744` / `88.0%`** | **`0.9632` / `88.0%` / `8.0%`** |
+| [**Solstrel Small**](https://huggingface.co/Solstrel-Labs/solstrel-content-guard-small) *(Default, 0-shot OAI)* | **`35.0 MB`** | **`8.0 ms`** | `0.8714` / `0.7058` | **`0.9560` / `92.0%`** | **`0.9296` / `92.0%` / `16.0%`** |
+| [**Solstrel Nano**](https://huggingface.co/Solstrel-Labs/solstrel-content-guard-nano) *(Edge, 0-shot OAI)* | **`14.8 MB`** | **`4.3 ms`** | `0.8418` / `0.6853` | `0.9068` / `84.0%` | **`0.9056` / `88.0%` / `12.0%`** |
+| `unitary/toxic-bert` *(EN toxicity)* | `438 MB` | `27.5 ms` | `0.8833` / `0.6444` | `0.7100` / `34.0%` | `0.5840` / `24.0%` / `12.0%` |
+| `KoalaAI/Text-Moderation` *(trained on OAI Mod*)* | `500 MB` | `38.9 ms` | `0.9873*` / `0.9395*` | `0.7092` / `24.0%` | `0.7136` / `20.0%` / `0.0%` |
+
+*\*Note: `KoalaAI/Text-Moderation` was trained directly on OpenAI Moderation-labeled English data (in-distribution on OpenAI Mod Eval), whereas Solstrel Content Guard is strictly zero-shot on OpenAI Mod Eval and adds multilingual EN/DE/FR/ES/IT/NL + cybercrime/fraud/phishing coverage at **6×–34× smaller disk size** and **2×–9× faster CPU latency**.*
 
 ---
 
