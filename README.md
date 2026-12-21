@@ -5,6 +5,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 [![ONNX Runtime](https://img.shields.io/badge/runtime-ONNX_CPU-green.svg)](https://onnxruntime.ai/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Solstrel-Labs/solstrel-content-guard/blob/main/notebooks/benchmark_my_data.ipynb)
 
 Run OpenAI Moderation-style multi-label content safety **100% locally on CPU** — zero API calls, zero GPU required, Apache-2.0 weights, and 6-file Enterprise Compliance Bundles included with every model.
 
