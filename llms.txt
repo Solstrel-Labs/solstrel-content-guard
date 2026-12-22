@@ -1,13 +1,20 @@
-# Solstrel Content Guard
-> Local CPU multilingual content moderation (7-head multi-label QUInt8 ONNX, Apache-2.0, zero PyTorch).
+# Solstrel Content Guard (solstrel-content)
+
+> Zero-PyTorch, Apache-2.0 local CPU ONNX 7-head multilingual content-moderation guardrail (14.8-84.2 MB, ~4.3-14.2 ms/text).
 
 ## Install
-`pip install solstrel-content`
+- PyPI: `pip install solstrel-content`
+- Python: `from solstrel_content import ContentGuard; guard = ContentGuard(tier="small")`
 
-## Models
-- Pro (84.2 MB, 14.2 ms CPU): https://huggingface.co/Solstrel-Labs/solstrel-content-guard-pro
-- Small (35.0 MB, 8.0 ms CPU, default): https://huggingface.co/Solstrel-Labs/solstrel-content-guard-small
-- Nano (14.8 MB, 4.3 ms CPU): https://huggingface.co/Solstrel-Labs/solstrel-content-guard-nano
+## Models (Hugging Face, Apache-2.0, QUInt8 ONNX + Vanilla HF)
+- Pro (84.18 MB, 14.2 ms CPU, 0.8870 0-shot OpenAI Mod): https://huggingface.co/Solstrel-Labs/solstrel-content-guard-pro
+- Small (34.98 MB, 8.0 ms CPU, 0.8714 0-shot OpenAI Mod): https://huggingface.co/Solstrel-Labs/solstrel-content-guard-small
+- Nano (14.79 MB, 4.3 ms CPU, 0.8418 0-shot OpenAI Mod): https://huggingface.co/Solstrel-Labs/solstrel-content-guard-nano
 
-## Heads
-`unsafe`, `harassment`, `hate`, `violence`, `self_harm`, `sexual`, `fraud_cyber`
+## 7 Independent Multi-Label Heads
+- `unsafe`, `harassment`, `hate`, `violence`, `self_harm`, `sexual`, `fraud_cyber`
+
+## Interactive Evaluation & Customization
+- Browser Demo: https://huggingface.co/spaces/Solstrel-Labs/solstrel-content-guard-demo
+- Benchmark on My Data (Colab CPU): https://colab.research.google.com/github/Solstrel-Labs/solstrel-content-guard/blob/main/notebooks/try_on_my_data.ipynb
+- 5-Min Custom Policy Fine-Tune (Colab): https://colab.research.google.com/github/Solstrel-Labs/solstrel-content-guard/blob/main/notebooks/finetune_custom_policy.ipynb
